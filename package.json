@@ -6,7 +6,7 @@
   "private": true,
   "scripts": {
     "start": "node server.js",
-    "test": "node --test test/convert.test.js"
+    "test": "node --test test/convert.test.js test/sticker-args.test.mjs"
   },
   "engines": {
     "node": ">=18"
