@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vídeo para figurinha do WhatsApp</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <h1>Vídeo para figurinha do WhatsApp</h1>
+    <p class="lead">Envie um vídeo curto. Você recebe uma figurinha animada 512×512 pronta para importar no WhatsApp, e também uma versão em vídeo com o som.</p>
+
+    <form id="form">
+      <label class="drop" id="drop">
+        <input type="file" id="video" name="video" accept="video/*">
+        <span id="drop-text">Escolha ou arraste um vídeo aqui</span>
+      </label>
+
+      <div class="row">
+        <label>Começar em (segundos)
+          <input type="number" name="start" value="0" min="0" step="0.5">
+        </label>
+        <label>Duração (até 8 s)
+          <input type="number" name="duration" value="6" min="1" max="8" step="0.5">
+        </label>
+        <label>Enquadramento
+          <select name="fit">
+            <option value="contain">Inteiro, com bordas transparentes</option>
+            <option value="cover">Preencher e cortar as bordas</option>
+          </select>
+        </label>
+      </div>
+
+      <button type="submit" id="submit" disabled>Criar figurinha</button>
+      <p id="status" role="status"></p>
+    </form>
+
+    <section id="result" hidden>
+      <div class="card">
+        <h2>Figurinha animada</h2>
+        <img id="sticker" alt="Prévia da figurinha">
+        <p id="sticker-info"></p>
+        <a id="sticker-link" class="button" download>Baixar figurinha (.webp)</a>
+      </div>
+      <div class="card">
+        <h2>Vídeo com som</h2>
+        <video id="preview-video" controls></video>
+        <p class="note">O WhatsApp não reproduz som em figurinhas. Para mandar com áudio, envie este vídeo como vídeo comum.</p>
+        <a id="video-link" class="button" download>Baixar vídeo (.mp4)</a>
+      </div>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
